@@ -5,7 +5,7 @@
 // filename: hk.pkl
 // description: git hooks run by hk (https://hk.jdx.dev), installed by `mise run hk:install`
 // creation_date: 2026-12-10
-// update_date: 2026-12-10
+// update_date: 2026-12-11
 // documentation: https://hk.jdx.dev/configuration
 
 amends "hk:/Config.pkl"
@@ -45,6 +45,17 @@ steps {
     }
 
     // Checks, and fixes (then checks again) on `hk fix` and on commit
+    ["ansible"] {
+        // Same scope as the mise tasks: the standard Ansible layout only.
+        glob = List(
+            "playbooks/**/*.{yml,yaml}", "roles/**/*.{yml,yaml}",
+            "inventory/**/*.{yml,yaml}", "inventories/**/*.{yml,yaml}",
+            "group_vars/**/*.{yml,yaml}", "host_vars/**/*.{yml,yaml}",
+            "site.{yml,yaml}"
+        )
+        check = "mise run --quiet lint:ansible -- {{files}}"
+        fix = "mise run --quiet format:ansible -- {{files}} && mise run --quiet lint:ansible -- {{files}}"
+    }
     ["json"] {
         glob = List("**/*.json")
         check = "mise run --quiet lint:json -- {{files}}"
@@ -65,10 +76,21 @@ steps {
         check = "mise run --quiet lint:python -- {{files}}"
         fix = "mise run --quiet format:python -- {{files}} && mise run --quiet lint:python -- {{files}}"
     }
+    ["rust"] {
+        glob = List("**/*.rs")
+        // cargo handles the whole crate: the tasks take no list of files.
+        check = "mise run --quiet lint:rust"
+        fix = "mise run --quiet format:rust && mise run --quiet lint:rust"
+    }
     ["swift"] {
         glob = List("**/*.swift")
         check = "mise run --quiet lint:swift -- {{files}}"
         fix = "mise run --quiet format:swift -- {{files}} && mise run --quiet lint:swift -- {{files}}"
+    }
+    ["terraform"] {
+        glob = List("**/*.tf", "**/*.tfvars")
+        check = "mise run --quiet lint:terraform -- {{files}}"
+        fix = "mise run --quiet format:terraform -- {{files}} && mise run --quiet lint:terraform -- {{files}}"
     }
     ["toml"] {
         glob = List("**/*.toml")

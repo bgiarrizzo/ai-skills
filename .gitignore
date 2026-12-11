@@ -5,7 +5,7 @@
 # filename: gitignore
 # description: Git ignore file to specify intentionally untracked files that Git should ignore
 # creation_date: 2026-01-01
-# update_date: 2026-10-18
+# update_date: 2026-12-11
 # documentation: https://git-scm.com/docs/gitignore
 
 docs/*_TEMPLATE.md
@@ -19,6 +19,8 @@ releases
 
 ### Ansible ###
 *.retry
+# Cache of ansible-lint (lint:ansible, format:ansible)
+.ansible/
 
 ### Django ###
 *.log
