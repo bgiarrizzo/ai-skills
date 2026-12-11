@@ -36,13 +36,13 @@ enter = [
 [task_config]
 includes = [
     # Shell Setup Scripts
-    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/setup?ref=v2.4.0",
+    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/setup?ref=v2.4.1",
     # Format, Git hooks (hk), Lint, Shortcut, Skills, Xcode Tasks
-    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/format?ref=v2.4.0",
-    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/hk?ref=v2.4.0",
-    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/lint?ref=v2.4.0",
-    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/shortcut?ref=v2.4.0",
-    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/xcode?ref=v2.4.0",
+    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/format?ref=v2.4.1",
+    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/hk?ref=v2.4.1",
+    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/lint?ref=v2.4.1",
+    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/shortcut?ref=v2.4.1",
+    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/xcode?ref=v2.4.1",
 ]
 
 # ==========================================
