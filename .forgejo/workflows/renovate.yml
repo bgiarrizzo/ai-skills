@@ -1,0 +1,28 @@
+# ------------------------------------------------------------------------------
+# THIS FILE IS SETUP AUTOMATICALLY BY MISE, DO NOT EDIT, IT WILL BE OVERWRITTEN
+# ------------------------------------------------------------------------------
+
+name: Renovate Bot
+
+"on":
+  schedule:
+    # Run every day at 2:00 AM and 7:00 AM
+    - cron: "0 2,7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  renovate:
+    runs-on: debian-docker
+    container:
+      image: ghcr.io/renovatebot/renovate:latest
+    steps:
+      - name: Run Renovate Bot
+        uses: https://code.giarrizzo.fr/ops/reusable-workflows/actions/renovate@v3.7.0
+        with:
+          access_token: ${{ secrets.P_ACCESS_TOKEN }}
+          repository: ${{ forgejo.repository }}
+          ssh_private_key: ${{ secrets.RENOVATE_SSH_KEY }}

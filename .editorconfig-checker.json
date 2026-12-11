@@ -1,0 +1,25 @@
+{
+    "$schema": "https://raw.githubusercontent.com/editorconfig-checker/editorconfig-checker/v4.0.2/.editorconfig-checker.schema.json",
+    "AllowedContentTypes": [],
+    "Debug": false,
+    "Disable": {
+        "Charset": false,
+        "EndOfLine": false,
+        "IndentSize": false,
+        "Indentation": false,
+        "InsertFinalNewline": false,
+        "MaxLineLength": true,
+        "TrimTrailingWhitespace": false
+    },
+    "Exclude": [
+        "\\.ruff_cache/",
+        "^\\.agents/skills/",
+        "^\\.claude/skills/",
+        "topics/gnupg/config/gnupg/pubring.kbx"
+    ],
+    "IgnoreDefaults": false,
+    "NoColor": false,
+    "PassedFiles": [],
+    "SpacesAfterTabs": false,
+    "Verbose": false
+}

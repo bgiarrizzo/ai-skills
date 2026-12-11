@@ -1,0 +1,64 @@
+# ------------------------------------------------------------------------------
+# THIS FILE IS SETUP AUTOMATICALLY BY MISE, DO NOT EDIT, IT WILL BE OVERWRITTEN
+# ------------------------------------------------------------------------------
+
+# Single markdownlint config: do not add a .markdownlint.yaml next to this file,
+# it would override the `config:` block below.
+
+# For a list of all rules, see here: https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md
+config:
+  # Default state for all rules
+  default: true
+
+  # MD001/heading-increment - Heading levels should only increment by one level at a time
+  MD001: false
+
+  # MD007/ul-indent - Unordered list indentation
+  MD007:
+    indent: 4
+
+  # MD013/line-length - Line length
+  MD013: false
+
+  # MD024/Multiple headings with the same content
+  MD024: false
+
+  # MD025/single-h1 Multiple top-level headings in the same document
+  MD025: false
+
+  # MD026/no-trailing-punctuation - Trailing punctuation in heading
+  MD026: false
+
+  # MD033/no-inline-html - Inline HTML
+  MD033: false
+
+  # MD036/no-emphasis-as-heading - Emphasis used instead of a heading
+  MD036: false
+
+  # MD037/Spaces inside emphasis markers
+  MD037: false
+
+  # MD040/fenced-code-language - Fenced code blocks should have a language
+  MD040: false
+
+  # MD041/first-line-heading - First line should be a top-level heading
+  MD041: false
+
+  # MD055/table-pipe-style - Table pipe style
+  MD055: false
+
+  # MD060/table-column-style Table column style
+  MD060: false
+
+globs:
+  - "**/*.md"
+
+# Applies also to globs passed on the command line (mise lint:markdown)
+ignores:
+  - "**/.agents/skills/**"
+  - "**/.claude/skills/**"
+  - "**/.pytest_cache/**"
+  - "**/.terraform/**"
+  - "**/.tox/**"
+  - "**/.venv*/**"
+  - "CHANGELOG.md"

@@ -1,0 +1,55 @@
+# ------------------------------------------------------------------------------
+# THIS FILE IS SETUP AUTOMATICALLY BY MISE, DO NOT EDIT, IT WILL BE OVERWRITTEN
+# ------------------------------------------------------------------------------
+
+# filename: mise.toml
+# description: Configuration file for Mise, a task runner
+# creation_date: 2024-05-05
+# update_date: 2026-12-10
+# documentation:
+
+min_version = "2026.12.6"
+
+[settings]
+experimental = true
+
+[settings.skills]
+auto_sync = true
+dir = ".agents/skills"
+prune = true
+
+[hooks]
+enter = "mise run hk:install"
+
+[task_config]
+includes = [
+    # Shell Setup Scripts
+    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/setup?ref=v2.1.0",
+    # Format, Git hooks (hk), Lint, Shortcut, Skills, Xcode Tasks
+    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/format?ref=v2.1.0",
+    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/hk?ref=v2.1.0",
+    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/lint?ref=v2.1.0",
+    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/shortcut?ref=v2.1.0",
+    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/skills?ref=v2.1.0",
+    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/xcode?ref=v2.1.0",
+]
+
+[skills.documentation]
+path = "skills/documentation"
+ref = "main"
+source = "github:bgiarrizzo/ai-skills"
+
+[skills.caveman]
+path = "skills/caveman"
+ref = "v2.7.0"
+source = "github:JuliusBrussee/caveman"
+
+[skills.ponytail]
+path = "skills/ponytail"
+ref = "v4.9.0"
+source = "github:dietrichgebert/ponytail"
+
+[skills.tdd]
+path = "skills/engineering/tdd"
+ref = "v1.3.1"
+source = "github:mattpocock/skills"

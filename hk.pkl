@@ -1,0 +1,95 @@
+// ------------------------------------------------------------------------------
+// THIS FILE IS SETUP AUTOMATICALLY BY MISE, DO NOT EDIT, IT WILL BE OVERWRITTEN
+// ------------------------------------------------------------------------------
+
+// filename: hk.pkl
+// description: git hooks run by hk (https://hk.jdx.dev), installed by `mise run hk:install`
+// creation_date: 2026-12-10
+// update_date: 2026-12-10
+// documentation: https://hk.jdx.dev/configuration
+
+amends "hk:/Config.pkl"
+
+import "hk:/Builtins.pkl"
+
+// Agent skills are linked by mise from upstream, not committed nor linted here
+exclude = List(".agents/skills")
+
+// Each language step runs the mise task of that language on the selected
+// files: tool versions and options live in one place, the mise tasks.
+// A fix lints again after formatting, so that an error no formatter can fix
+// (a duplicated YAML key, an unused Python import...) still fails the commit.
+steps {
+    // Checks built into hk, without any tool to install
+    ["check_added_large_files"] = Builtins.check_added_large_files
+    ["check_case_conflict"] = Builtins.check_case_conflict
+    ["check_executables_have_shebangs"] = Builtins.check_executables_have_shebangs
+    ["check_merge_conflict"] = Builtins.check_merge_conflict
+    ["newlines"] = Builtins.newlines
+    ["trailing_whitespace"] = Builtins.trailing_whitespace
+
+    // Checks only
+    ["editorconfig"] {
+        glob = List("**/*")
+        types = List("text")
+        check = "mise run --quiet lint:editorconfig -- {{files}}"
+    }
+    ["secrets"] {
+        glob = List("**/*")
+        types = List("text")
+        check = "mise run --quiet lint:secrets -- {{files}}"
+    }
+    ["shell"] {
+        glob = List("**/*.sh", "**/*.bash")
+        check = "mise run --quiet lint:shell -- {{files}}"
+    }
+
+    // Checks, and fixes (then checks again) on `hk fix` and on commit
+    ["json"] {
+        glob = List("**/*.json")
+        check = "mise run --quiet lint:json -- {{files}}"
+        fix = "mise run --quiet format:json -- {{files}} && mise run --quiet lint:json -- {{files}}"
+    }
+    ["lua"] {
+        glob = List("**/*.lua")
+        check = "mise run --quiet lint:lua -- {{files}}"
+        fix = "mise run --quiet format:lua -- {{files}} && mise run --quiet lint:lua -- {{files}}"
+    }
+    ["markdown"] {
+        glob = List("**/*.md")
+        check = "mise run --quiet lint:markdown -- {{files}}"
+        fix = "mise run --quiet format:markdown -- {{files}} && mise run --quiet lint:markdown -- {{files}}"
+    }
+    ["python"] {
+        glob = List("**/*.py")
+        check = "mise run --quiet lint:python -- {{files}}"
+        fix = "mise run --quiet format:python -- {{files}} && mise run --quiet lint:python -- {{files}}"
+    }
+    ["swift"] {
+        glob = List("**/*.swift")
+        check = "mise run --quiet lint:swift -- {{files}}"
+        fix = "mise run --quiet format:swift -- {{files}} && mise run --quiet lint:swift -- {{files}}"
+    }
+    ["toml"] {
+        glob = List("**/*.toml")
+        check = "mise run --quiet lint:toml -- {{files}}"
+        fix = "mise run --quiet format:toml -- {{files}} && mise run --quiet lint:toml -- {{files}}"
+    }
+    ["xml"] {
+        glob = List("**/*.xml", "**/*.tmTheme")
+        // Same scope as the mise tasks: the /releases/ directory is not formatted.
+        exclude = List("releases")
+        check = "mise run --quiet lint:xml -- {{files}}"
+        fix = "mise run --quiet format:xml -- {{files}} && mise run --quiet lint:xml -- {{files}}"
+    }
+    ["yaml"] {
+        glob = List("**/*.yml", "**/*.yaml")
+        check = "mise run --quiet lint:yaml -- {{files}}"
+        fix = "mise run --quiet format:yaml -- {{files}} && mise run --quiet lint:yaml -- {{files}}"
+    }
+    ["zsh"] {
+        glob = List("**/*.zsh")
+        check = "mise run --quiet lint:zsh -- {{files}}"
+        fix = "mise run --quiet format:zsh -- {{files}} && mise run --quiet lint:zsh -- {{files}}"
+    }
+}

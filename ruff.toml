@@ -1,0 +1,6 @@
+# Agent skills are linked by mise from upstream, not committed nor linted here
+extend-exclude = [
+    ".agents/skills",
+]
+# Also apply exclusions to files passed explicitly (hk)
+force-exclude = true

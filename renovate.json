@@ -1,0 +1,48 @@
+{
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "customManagers": [
+        {
+            "customType": "regex",
+            "description": "Tool versions pinned by the mise tasks, each annotated with its datasource",
+            "managerFilePatterns": ["/(^|/)mise-tasks/.+/tasks\\.toml$/"],
+            "matchStrings": [
+                "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( extractVersion=(?<extractVersion>\\S+))?\\s+tools\\.\\S+\\s*=\\s*\\{\\s*version\\s*=\\s*\"(?<currentValue>[^\"]+)\""
+            ]
+        },
+        {
+            "customType": "regex",
+            "description": "Git tags of the mise task includes (git::https://...//dir?ref=vX)",
+            "managerFilePatterns": ["/(^|/)mise\\.toml$/"],
+            "matchStrings": [
+                "\"git::(?<packageName>https://[^\"]+?\\.git)//[^\"?]*\\?ref=(?<currentValue>v[^\"]+)\""
+            ],
+            "datasourceTemplate": "git-tags"
+        },
+        {
+            "customType": "regex",
+            "description": "Git tags of the Forgejo actions of code.giarrizzo.fr (uses: https://code.giarrizzo.fr/owner/repo/path@vX), github.com is left to the github-actions manager",
+            "managerFilePatterns": [
+                "/(^|/)(\\.forgejo|config)/workflows/[^/]+\\.ya?ml$/"
+            ],
+            "matchStrings": [
+                "uses:\\s*(?<packageName>https://code\\.giarrizzo\\.fr/[^/\\s]+/[^/@\\s]+)[^@\\s]*@(?<currentValue>v\\S+)"
+            ],
+            "datasourceTemplate": "git-tags"
+        }
+    ],
+    "packageRules": [
+        {
+            "automerge": true,
+            "matchUpdateTypes": ["minor", "patch", "pin", "digest"]
+        },
+        {
+            "automerge": true,
+            "matchDepTypes": ["devDependencies"]
+        },
+        {
+            "automerge": false,
+            "matchUpdateTypes": ["major"]
+        }
+    ],
+    "semanticCommits": "enabled"
+}
