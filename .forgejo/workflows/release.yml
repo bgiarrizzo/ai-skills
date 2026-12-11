@@ -1,12 +1,6 @@
 # ------------------------------------------------------------------------------
-# Specific to dxp_tools, NOT a copy of config/workflows/release.yml: before the
-# release, it bumps the ?ref= of config/mise/mise.toml to the next version.
+# THIS FILE IS SETUP AUTOMATICALLY BY MISE, DO NOT EDIT, IT WILL BE OVERWRITTEN
 # ------------------------------------------------------------------------------
-#
-# go-semantic-release tags the commit that triggered the run, so it takes two
-# runs: the first one pushes the bump commit (with P_ACCESS_TOKEN, so that the
-# push triggers this workflow again), the second one finds the refs already up
-# to date and releases that commit.
 
 name: Release (go-semantic-release)
 
@@ -20,45 +14,7 @@ jobs:
   release:
     runs-on: debian-base
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v7.0.1
-        with:
-          token: ${{ secrets.P_ACCESS_TOKEN }}
-
-      # Installs the tools of mise.local.toml (go-semantic-release).
-      - name: Install mise
-        uses: https://github.com/jdx/mise-action@v5.6.0
-
-      - name: Bump config/mise/mise.toml to the next version
-        id: bump
-        run: |
-          # Dry run of the release: same tool, same rules, writes .version-unreleased.
-          status=0
-          semantic-release --dry --version-file \
-            --provider gitea \
-            --provider-opt gitea_host=${{ forgejo.server_url }} \
-            --provider-opt token=${{ secrets.P_ACCESS_TOKEN }} \
-            --provider-opt slug=${{ forgejo.repository }} \
-            || status=$?
-          case $status in
-            0) ;;
-            65) echo "No release needed based on commit messages." && exit 0 ;;
-            *) exit $status ;;
-          esac
-          version="$(cat .version-unreleased)"
-          rm -f .version-unreleased
-          sed -i -E "s#\?ref=v[^\"]+\"#?ref=v${version}\"#" config/mise/mise.toml
-          if git diff --quiet; then
-            echo "config/mise/mise.toml already includes v${version}."
-            exit 0
-          fi
-          git -c user.name="forgejo-actions" -c user.email="forgejo-actions@noreply.localhost" \
-            commit -am "chore(release): include the mise tasks of v${version}"
-          git push
-          echo "pushed=true" >>"$GITHUB_OUTPUT"
-
       - name: Create Release
-        if: steps.bump.outputs.pushed != 'true'
         uses: https://code.giarrizzo.fr/ops/reusable-workflows/actions/release@v3.7.0
         with:
           access_token: ${{ secrets.P_ACCESS_TOKEN }}

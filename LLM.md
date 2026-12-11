@@ -6,10 +6,10 @@ Always refer to `AGENTS.md` at the root of the project for architectural rules a
 
 ## Available Skills (Personas)
 
-Depending on my prompt, load the corresponding skill file from `ai/skills/`:
+Depending on my prompt, load the corresponding skill file from `.agents/skills/`:
 
 In any case, use the skills :
 
-- Documentation: `ai/skills/documentation/SKILL.md`
-- Caveman: `ai/skills/caveman/SKILL.md`
-- Ponytail: `ai/skills/ponytail/SKILL.md`
+- Documentation: `.agents/skills/documentation/SKILL.md`
+- Caveman: `.agents/skills/caveman/SKILL.md`
+- Ponytail: `.agents/skills/ponytail/SKILL.md`
