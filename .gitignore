@@ -12,6 +12,7 @@ docs/*_TEMPLATE.md
 docs/ADR/*_TEMPLATE.md
 
 current
+content
 releases
 
 # Created by https://www.toptal.com/developers/gitignore/api/sentry,lua,helm,linux,macos,swift,xcode,django,python,ansible,swiftpm,terraform,xcodeinjection,swiftpackagemanager,go
