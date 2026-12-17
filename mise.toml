@@ -23,7 +23,6 @@ experimental = true
 
 [hooks]
 enter = [
-    "mise run repo:update-mise-tasks",
     "mise run repo:setup",
     "mise run hk:install",
     "mise install",
@@ -36,13 +35,13 @@ enter = [
 [task_config]
 includes = [
     # Shell Setup Scripts
-    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/setup?ref=v5.0.2",
+    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/setup?ref=main",
     # Format, Git hooks (hk), Lint, Shortcut, Skills, Xcode Tasks
-    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/format?ref=v5.0.2",
-    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/hk?ref=v5.0.2",
-    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/lint?ref=v5.0.2",
-    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/shortcut?ref=v5.0.2",
-    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/xcode?ref=v5.0.2",
+    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/format?ref=main",
+    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/hk?ref=main",
+    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/lint?ref=main",
+    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/shortcut?ref=main",
+    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/xcode?ref=main",
 ]
 
 # ==========================================
@@ -51,7 +50,10 @@ includes = [
 
 [settings.skills]
 auto_sync = true
-dir = ".agents/skills"
+dirs = [
+    ".agents/skills",
+    ".claude/skills",
+]
 prune = true
 
 [skills.documentation]

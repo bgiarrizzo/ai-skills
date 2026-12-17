@@ -3,10 +3,10 @@
     "customManagers": [
         {
             "customType": "regex",
-            "description": "Tool versions pinned by the mise tasks, each annotated with its datasource",
+            "description": "Tool versions pinned by the mise tasks (tools.<tool>, or env.<NAME> for a tool the task installs itself), each annotated with its datasource",
             "managerFilePatterns": ["/(^|/)mise-tasks/.+/tasks\\.toml$/"],
             "matchStrings": [
-                "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( extractVersion=(?<extractVersion>\\S+))?\\s+tools\\.\\S+\\s*=\\s*\\{\\s*version\\s*=\\s*\"(?<currentValue>[^\"]+)\""
+                "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( extractVersion=(?<extractVersion>\\S+))?\\s+(tools\\.\\S+\\s*=\\s*\\{\\s*version\\s*=\\s*|env\\.\\S+\\s*=\\s*)\"(?<currentValue>[^\"]+)\""
             ]
         },
         {

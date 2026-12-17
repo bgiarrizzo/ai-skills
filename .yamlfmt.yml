@@ -1,8 +1,0 @@
-formatter:
-  retain_line_breaks: true
-  retain_line_breaks_single: true
-  eof_newline: true
-
-exclude:
-  - .build/
-  - .agents/skills/
