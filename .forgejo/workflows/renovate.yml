@@ -21,8 +21,9 @@ jobs:
       image: ghcr.io/renovatebot/renovate:latest
     steps:
       - name: Run Renovate Bot
-        uses: https://code.giarrizzo.fr/ops/reusable-workflows/actions/renovate@v3.7.0
+        uses: https://code.giarrizzo.fr/ops/reusable-workflows/actions/renovate@v3.7.1
         with:
           access_token: ${{ secrets.P_ACCESS_TOKEN }}
+          github_token: ${{ secrets.P_ACCESS_TOKEN_GITHUB }}
           repository: ${{ forgejo.repository }}
           ssh_private_key: ${{ secrets.RENOVATE_SSH_KEY }}

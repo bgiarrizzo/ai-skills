@@ -15,7 +15,7 @@ jobs:
     runs-on: debian-base
     steps:
       - name: Create Release
-        uses: https://code.giarrizzo.fr/ops/reusable-workflows/actions/release@v3.7.0
+        uses: https://code.giarrizzo.fr/ops/reusable-workflows/actions/release@v3.7.1
         with:
           access_token: ${{ secrets.P_ACCESS_TOKEN }}
           repository: ${{ forgejo.repository }}

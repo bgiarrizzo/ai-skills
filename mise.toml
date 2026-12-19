@@ -5,7 +5,7 @@
 # filename: mise.toml
 # description: Configuration file for Mise, a task runner
 # creation_date: 2024-05-05
-# update_date: 2026-12-10
+# update_date: 2026-12-19
 # documentation:
 
 min_version = "2026.12.6"
@@ -36,7 +36,8 @@ enter = [
 includes = [
     # Shell Setup Scripts
     "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/setup?ref=main",
-    # Format, Git hooks (hk), Lint, Shortcut, Skills, Xcode Tasks
+    # Cargo, Format, Git hooks (hk), Lint, Shortcut, Xcode Tasks
+    "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/cargo?ref=main",
     "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/format?ref=main",
     "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/hk?ref=main",
     "git::https://code.giarrizzo.fr/bgiarrizzo/dxp_tools.git//mise-tasks/lint?ref=main",
