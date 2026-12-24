@@ -1,0 +1,11 @@
+{
+    "name": "App Name",
+    "default_language": "en",
+    "share_image_alt": "App Name on iPhone",
+    "screenshots": ["iphone-main", "iphone-detail", "ipad-main"],
+    "structured_data": {
+        "@type": "MobileApplication",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "iOS"
+    }
+}

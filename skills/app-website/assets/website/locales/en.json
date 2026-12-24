@@ -1,0 +1,23 @@
+{
+    "language_name": "English",
+    "meta_title": "App Name: what it is, for whom",
+    "meta_description": "What the app does and for whom, in 120 to 160 characters.",
+    "og_locale": "en_US",
+    "language_label": "Language",
+    "hero_title": "The promise, in a few words.",
+    "hero_text": "What the app is, and what a person does with it.",
+    "store_soon": "Coming soon to the App Store",
+    "store_link": "Get it on the App Store",
+    "screens_title": "What a session looks like",
+    "screens_main": "What this screen gives the person.",
+    "screens_detail": "What this screen gives the person.",
+    "alt_main": "App Name on iPhone, showing its main screen",
+    "alt_detail": "App Name on iPhone, showing the detail screen",
+    "alt_ipad": "App Name on iPad, showing its main screen",
+    "facts_title": "The main reason to try it",
+    "fact_one_title": "A fact from the docs",
+    "fact_one_text": "Its consequence for the person.",
+    "footer_requirements": "Requires iOS 26.",
+    "footer_languages": "Read this page in",
+    "js_example": "Text used by site.js"
+}

@@ -1,0 +1,19 @@
+/* Structure only: take the palette, type and layout from the product. */
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; font: 17px/1.55 system-ui, sans-serif; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2 { line-height: 1.05; text-wrap: balance; }
+ul { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; }
+.band { padding: clamp(48px, 7vw, 104px) max(20px, calc((100vw - 1160px) / 2)); }
+header.band { display: flex; align-items: center; gap: 24px; padding-block: 12px; }
+.brand, summary, .languages a, .language-list a { display: flex; align-items: center; min-height: 44px; }
+.brand { gap: 12px; margin-right: auto; font-weight: 700; text-decoration: none; }
+.languages { position: relative; z-index: 2; }
+summary { padding: 0 16px; cursor: pointer; }
+.languages ul { position: absolute; right: 0; top: 50px; min-width: 100%; padding: 6px 14px; background: Canvas; box-shadow: 0 12px 32px #0004; }
+[aria-current] { font-weight: 700; }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 32px; }
+figure { margin: 0; }
+.language-list { display: flex; flex-wrap: wrap; gap: 0 24px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

@@ -1,0 +1,23 @@
+{
+    "language_name": "Français",
+    "meta_title": "App Name : ce que c’est, pour qui",
+    "meta_description": "Ce que fait l’app et pour qui, en 120 à 160 caractères.",
+    "og_locale": "fr_FR",
+    "language_label": "Langue",
+    "hero_title": "La promesse, en quelques mots.",
+    "hero_text": "Ce qu’est l’app, et ce qu’on y fait.",
+    "store_soon": "Bientôt sur l’App Store",
+    "store_link": "Télécharger dans l’App Store",
+    "screens_title": "À quoi ressemble une session",
+    "screens_main": "Ce que cet écran apporte.",
+    "screens_detail": "Ce que cet écran apporte.",
+    "alt_main": "App Name sur iPhone, écran principal",
+    "alt_detail": "App Name sur iPhone, écran de détail",
+    "alt_ipad": "App Name sur iPad, écran principal",
+    "facts_title": "La principale raison de l’essayer",
+    "fact_one_title": "Un fait tiré de la doc",
+    "fact_one_text": "Ce que cela change pour la personne.",
+    "footer_requirements": "Nécessite iOS 26.",
+    "footer_languages": "Lire cette page en",
+    "js_example": "Texte utilisé par site.js"
+}

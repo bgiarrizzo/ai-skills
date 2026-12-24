@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="$default">
+<head>
+<meta charset="utf-8">
+<title>$meta_title</title>
+<meta name="description" content="$meta_description">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+$seo_links
+$share_tags
+<link rel="icon" href="assets/icon-96.png">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+// Saved choice first, then the browser languages in order, then the default one.
+{
+    const supported = $languages;
+    let saved = null;
+    try { saved = localStorage.getItem('site.language'); } catch { /* storage blocked */ }
+    const wanted = [saved, ...(navigator.languages || [navigator.language])].filter(Boolean);
+    const find = tag => supported.find(code => code.toLowerCase() === tag.toLowerCase())
+        || supported.find(code => code.split('-')[0] === tag.toLowerCase().split('-')[0]);
+    const match = wanted.map(find).find(Boolean) || '$default';
+    location.replace(match + '/$index' + location.hash);
+}
+</script>
+</head>
+<body>
+<main class="choose band">
+    <h1>$name</h1>
+    <ul class="language-list">$language_items</ul>
+</main>
+</body>
+</html>
