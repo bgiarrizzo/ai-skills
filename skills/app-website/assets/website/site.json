@@ -1,6 +1,7 @@
 {
     "name": "App Name",
     "default_language": "en",
+    "contact_email": "contact@app-name.example",
     "share_image_alt": "App Name on iPhone",
     "screenshots": ["iphone-main", "iphone-detail", "ipad-main"],
     "structured_data": {

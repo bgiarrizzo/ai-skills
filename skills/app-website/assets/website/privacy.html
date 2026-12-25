@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="$lang">
+<head>
+<meta charset="utf-8">
+<title>$meta_title</title>
+<meta name="description" content="$meta_description">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+$seo_links
+$share_tags
+<link rel="icon" href="${root}assets/icon-96.png">
+<link rel="apple-touch-icon" href="${root}assets/icon-512.png">
+<link rel="stylesheet" href="${root}assets/style.css">
+</head>
+<body>
+<header class="band">
+    <a class="brand" href="$home"><img src="${root}assets/icon-96.png" alt="" width="40" height="40">$name</a>
+    <details class="languages">
+        <summary aria-label="$language_label: $language_name">$language_name</summary>
+        <ul>$language_items</ul>
+    </details>
+</header>
+<main class="band">
+    <h1>$privacy_title</h1>
+    <p>$privacy_updated</p>
+    <h2>$privacy_data_title</h2>
+    <p>$privacy_data_text</p>
+    <h2>$privacy_reports_title</h2>
+    <p>$privacy_reports_text</p>
+    <h2>$privacy_share_title</h2>
+    <p>$privacy_share_text</p>
+    <h2>$privacy_delete_title</h2>
+    <p>$privacy_delete_text</p>
+    <h2>$privacy_contact_title</h2>
+    <p>$privacy_contact_text</p>
+    <p><a href="mailto:$contact">$contact</a></p>
+</main>
+<footer class="band">
+    <p>$footer_languages</p>
+    <ul class="language-list">$language_items</ul>
+</footer>
+<script src="${root}assets/site.js"></script>
+</body>
+</html>

@@ -9,13 +9,13 @@ $seo_links
 $share_tags
 $structured_data
 $store_banner
-<link rel="icon" href="../assets/icon-96.png">
-<link rel="apple-touch-icon" href="../assets/icon-512.png">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="${root}assets/icon-96.png">
+<link rel="apple-touch-icon" href="${root}assets/icon-512.png">
+<link rel="stylesheet" href="${root}assets/style.css">
 </head>
 <body>
 <header class="band">
-    <a class="brand" href="$home"><img src="../assets/icon-96.png" alt="" width="40" height="40">$name</a>
+    <a class="brand" href="$home"><img src="${root}assets/icon-96.png" alt="" width="40" height="40">$name</a>
     <details class="languages">
         <summary aria-label="$language_label: $language_name">$language_name</summary>
         <ul>$language_items</ul>
@@ -44,8 +44,9 @@ $store_banner
     <p>$footer_requirements</p>
     <p>$footer_languages</p>
     <ul class="language-list">$language_items</ul>
+    <p><a href="$privacy">$privacy_link</a></p>
 </footer>
 <script type="application/json" id="strings">$script_strings</script>
-<script src="../assets/site.js"></script>
+<script src="${root}assets/site.js"></script>
 </body>
 </html>
